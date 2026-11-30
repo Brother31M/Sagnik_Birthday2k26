@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagnik | Birthday Special</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Poppins:wght@400;600;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #030713;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.slide {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.slide.active {
+    display: flex;
+    animation: slideIn 0.8s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: scale(1.06); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* BACKGROUND */
+
+.bg {
+    background:
+    radial-gradient(circle at 20% 20%, #163d8c 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, #791c37 0%, transparent 35%),
+    linear-gradient(135deg, #020817, #071a3b, #170a23);
+}
+
+.bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: 0.17;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+}
+
+/* SLIDE 1 */
+
+.logo {
+    color: #00d9ff;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 5px;
+    font-size: 15px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+.status {
+    color: #00f5ff;
+    border: 1px solid #00c8ff;
+    border-radius: 30px;
+    padding: 9px 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 8vw, 85px);
+    font-weight: 900;
+    line-height: 1.25;
+    text-shadow: 0 0 25px #008cff;
+}
+
+.main-title span {
+    color: #00d9ff;
+}
+
+.sagnik {
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(40px, 8vw, 80px);
+    letter-spacing: 10px;
+    margin: 15px 0;
+    text-shadow: 0 0 20px #ff1744, 0 0 40px #007bff;
+}
+
+.subtitle {
+    color: #b7d9ff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin: 20px 0 35px;
+}
+
+.btn {
+    background: linear-gradient(90deg, #007bff, #00d9ff);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 15px 35px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 25px #008cff88;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #00d9ff;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* SLIDE 2 */
+
+.cake-slide {
+    background:
+    radial-gradient(circle at top left, #67232d, transparent 40%),
+    radial-gradient(circle at bottom right, #103e85, transparent 45%),
+    linear-gradient(140deg, #090d20, #211024, #07152c);
+}
+
+.cake-heading {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffd76a;
+    font-size: clamp(23px, 5vw, 38px);
+    text-shadow: 0 0 18px #ff9d00;
+    margin-bottom: 10px;
+}
+
+.cake-instruction {
+    color: #d8e4ff;
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+.cake-scene {
+    position: relative;
+    width: min(350px, 90vw);
+    height: 270px;
+    margin: 5px auto;
+}
+
+.cake {
+    position: absolute;
+    width: 270px;
+    height: 125px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 48px;
+    background: linear-gradient(180deg, #b51f37, #6e102b);
+    border: 3px solid #eab64b;
+    border-radius: 15px 15px 30px 30px;
+    box-shadow: 0 10px 35px #e42a4e66;
+    overflow: visible;
+}
+
+.cake-top {
+    position: absolute;
+    width: 100%;
+    height: 48px;
+    top: -24px;
+    left: 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #ffe4a0, #e5a64c, #a83b43);
+    border: 3px solid #ffdc83;
+    box-shadow: 0 0 20px #ffc45b88;
+}
+
+.cake-decoration {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 25px;
+    color: #ffd76a;
+}
+
+.plate {
+    position: absolute;
+    width: 315px;
+    height: 20px;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #a9c9e8, white, #7d9bbd);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #4caaff;
+}
+
+.candles {
+    position: absolute;
+    z-index: 4;
+    width: 230px;
+    display: flex;
+    justify-content: space-around;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 24px;
+}
+
+.candle {
+    width: 17px;
+    height: 65px;
+    position: relative;
+    border: 2px solid #ffd87b;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg,
+        #e31c40 0 7px,
+        white 7px 14px
+    );
+    cursor: pointer;
+    padding: 0;
+}
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    top: -28px;
+    left: -2px;
+    background: radial-gradient(ellipse, white, yellow, orange);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 15px orange, 0 0 30px red;
+    animation: flicker .3s infinite alternate;
+}
+
+@keyframes flicker {
+    to { transform: rotate(-45deg) scale(.75); }
+}
+
+.candle.off .flame {
+    display: none;
+}
+
+.candle.off {
+    opacity: .7;
+}
+
+#cutCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 6;
+    touch-action: none;
+    pointer-events: none;
+}
+
+#cutCanvas.enabled {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+.cake-status {
+    color: #ffd76a;
+    font-size: 13px;
+    min-height: 25px;
+    margin: 8px 0;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.small-btn {
+    background: linear-gradient(90deg, #a91e39, #ed713d);
+    color: white;
+    border: 1px solid #ffc76c;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.small-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* SLIDE 3 */
+
+.final-slide {
+    background:
+    radial-gradient(circle at 50% 30%, #153b83, transparent 55%),
+    radial-gradient(circle at 10% 90%, #7b173a, transparent 40%),
+    linear-gradient(135deg, #020715, #12132c, #250e26);
+}
+
+.final-title {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffd76a;
+    font-size: clamp(30px, 6vw, 58px);
+    line-height: 1.4;
+    text-shadow: 0 0 25px #ffad32;
+    margin-bottom: 30px;
+}
+
+.message-box {
+    max-width: 650px;
+    padding: 35px 25px;
+    border: 1px solid #e5b44e;
+    border-radius: 18px;
+    background: #101b38bb;
+    box-shadow: 0 0 35px #e4a32e55;
+}
+
+.message-box p {
+    font-size: clamp(16px, 3vw, 23px);
+    line-height: 2;
+    color: #fff;
+}
+
+.message-box .highlight {
+    color: #ffd76a;
+    font-weight: 800;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #61d9ff;
+    letter-spacing: 3px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+}
+
+#nextBtn {
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.footer {
+    color: #8299b9;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+
+@media(max-height: 720px) {
+    .cake-scene {
+        transform: scale(.85);
+        margin-top: -12px;
+        margin-bottom: -12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+
+<section class="slide bg active" id="slide1">
+
+    <div class="content">
+
+        <div class="logo">⚡ BROTHERHOOD GAMING ⚡</div>
+
+        <div class="status">● SYSTEM ONLINE</div>
+
+        <h1 class="main-title">
+            HAPPY<br>
+            <span>BIRTHDAY</span>
+        </h1>
+
+        <div class="sagnik">SAGNIK</div>
+
+        <p class="subtitle">
+            ANOTHER YEAR. ANOTHER LEGEND.
+        </p>
+
+        <button class="btn" onclick="goToSlide(2)">
+            ▶ ENTER THE CELEBRATION
+        </button>
+
+        <div class="footer">
+            PLAYER 01 : SAGNIK | LEVEL UP
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SLIDE 2 -->
+
+<section class="slide cake-slide" id="slide2">
+
+    <div class="content">
+
+        <h1 class="cake-heading">
+            SUPERHERO CAKE 🎂
+        </h1>
+
+        <p class="cake-instruction" id="instruction">
+            STEP 1 : TAP ALL 4 CANDLES TO EXTINGUISH THEM
+        </p>
+
+        <div class="cake-scene" id="cakeScene">
+
+            <div class="candles">
+
+                <button class="candle" aria-label="Candle 1">
+                    <span class="flame"></span>
+                </button>
+
+                <button class="candle" aria-label="Candle 2">
+                    <span class="flame"></span>
+                </button>
+
+                <button class="candle" aria-label="Candle 3">
+                    <span class="flame"></span>
+                </button>
+
+                <button class="candle" aria-label="Candle 4">
+                    <span class="flame"></span>
+                </button>
+
+            </div>
+
+            <div class="cake">
+                <div class="cake-top"></div>
+                <div class="cake-decoration">★ ⚡ ★</div>
+            </div>
+
+            <div class="plate"></div>
+
+            <canvas id="cutCanvas"></canvas>
+
+        </div>
+
+        <p class="cake-status" id="status">
+            🕯️ 4 CANDLES ARE BURNING
+        </p>
+
+        <p class="cake-instruction" id="cutInstruction">
+            FIRST EXTINGUISH ALL THE CANDLES
+        </p>
+
+        <div class="controls">
+
+            <button class="small-btn" id="resetBtn">
+                ↻ RESET CAKE
+            </button>
+
+            <button class="btn" id="nextBtn" disabled>
+                NEXT LEVEL →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SLIDE 3 -->
+
+<section class="slide final-slide" id="slide3">
+
+    <div class="content">
+
+        <div class="logo">⚡ MISSION COMPLETED ⚡</div>
+
+        <h1 class="final-title">
+            HAPPY<br>
+            BIRTHDAY<br>
+            SAGNIK! 🎉
+        </h1>
+
+        <div class="message-box">
+
+            <p>
+                <span class="highlight">
+                    Happy Birthday Bro,<br>
+                    Many Many Happy Returns of the Day
+                </span>
+            </p>
+
+            <br>
+
+            <p>
+                Stay Happy and be a
+                <span class="highlight">
+                    Successfull Person
+                </span>
+                in your Life Sir.
+            </p>
+
+            <div class="signature">
+                BROTHERHOOD FOREVER 🤜🤛
+            </div>
+
+        </div>
+
+        <div class="footer">
+            YOU ARE A LEGEND, BRO!
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* SLIDE CONTROL */
+
+function goToSlide(number) {
+
+    document.querySelectorAll(".slide").forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    document.getElementById("slide" + number)
+        .classList.add("active");
+
+}
+
+
+/* CANDLE SYSTEM */
+
+const candles = document.querySelectorAll(".candle");
+
+const statusText = document.getElementById("status");
+const instruction = document.getElementById("instruction");
+const cutInstruction = document.getElementById("cutInstruction");
+
+const canvas = document.getElementById("cutCanvas");
+const ctx = canvas.getContext("2d");
+
+const nextBtn = document.getElementById("nextBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+let extinguished = 0;
+let drawing = false;
+let cutFinished = false;
+let points = [];
+
+const cakeScene = document.getElementById("cakeScene");
+
+
+candles.forEach(candle => {
+
+    candle.addEventListener("click", () => {
+
+        if (candle.classList.contains("off")) return;
+
+        candle.classList.add("off");
+
+        extinguished++;
+
+        let remaining = 4 - extinguished;
+
+        if (remaining > 0) {
+
+            statusText.innerText =
+                "🔥 " + remaining + " CANDLES LEFT!";
+
+        } else {
+
+            statusText.innerText =
+                "✨ ALL CANDLES EXTINGUISHED!";
+
+            instruction.innerText =
+                "STEP 2 : NOW CUT YOUR CAKE WITH YOUR FINGER";
+
+            cutInstruction.innerText =
+                "SWIPE ANY DIRECTION OVER THE CAKE!";
+
+            canvas.classList.add("enabled");
+
+        }
+
+    });
+
+});
+
+
+/* CANVAS SIZE */
+
+function resizeCanvas() {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+/* FINGER / MOUSE CUTTING */
+
+function getPosition(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top
+    };
+
+}
+
+
+canvas.addEventListener("pointerdown", event => {
+
+    if (extinguished !== 4 || cutFinished) return;
+
+    const p = getPosition(event);
+
+    // Only allow starting on the cake area
+    const cakeRect = document.querySelector(".cake")
+        .getBoundingClientRect();
+
+    if (
+        event.clientX < cakeRect.left ||
+        event.clientX > cakeRect.right ||
+        event.clientY < cakeRect.top ||
+        event.clientY > cakeRect.bottom
+    ) return;
+
+    drawing = true;
+
+    points = [p];
+
+    canvas.setPointerCapture(event.pointerId);
+
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+
+});
+
+
+canvas.addEventListener("pointermove", event => {
+
+    if (!drawing) return;
+
+    const p = getPosition(event);
+
+    points.push(p);
+
+    // Glowing cut follows the exact finger path
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        points[points.length - 2].x,
+        points[points.length - 2].y
+    );
+
+    ctx.lineTo(p.x, p.y);
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.shadowColor = "#00eaff";
+    ctx.shadowBlur = 18;
+
+    ctx.stroke();
+
+});
+
+
+canvas.addEventListener("pointerup", finishCut);
+
+canvas.addEventListener("pointercancel", finishCut);
+
+
+function finishCut() {
+
+    if (!drawing) return;
+
+    drawing = false;
+
+    let distance = 0;
+    let crossed = false;
+
+    const cakeRect = document.querySelector(".cake")
+        .getBoundingClientRect();
+
+    const rect = canvas.getBoundingClientRect();
+
+    for (let i = 1; i < points.length; i++) {
+
+        const a = points[i - 1];
+        const b = points[i];
+
+        distance += Math.hypot(
+            b.x - a.x,
+            b.y - a.y
+        );
+
+        const absX = rect.left + b.x;
+        const absY = rect.top + b.y;
+
+        if (
+            absX >= cakeRect.left &&
+            absX <= cakeRect.right &&
+            absY >= cakeRect.top &&
+            absY <= cakeRect.bottom
+        ) {
+            crossed = true;
+        }
+
+    }
+
+    if (distance > 25 && crossed) {
+
+        cutFinished = true;
+
+        statusText.innerText =
+            "🎂 CAKE SUCCESSFULLY CUT!";
+
+        cutInstruction.innerText =
+            "MISSION COMPLETED! WELL DONE BRO!";
+
+        nextBtn.disabled = false;
+
+        nextBtn.innerText = "SEE YOUR SURPRISE →";
+
+        // Highlight the cake after cutting
+
+        document.querySelector(".cake").style.filter =
+            "drop-shadow(0 0 25px #00eaff)";
+
+    }
+
+}
+
+
+/* RESET CAKE */
+
+resetBtn.addEventListener("click", () => {
+
+    extinguished = 0;
+    drawing = false;
+    cutFinished = false;
+    points = [];
+
+    candles.forEach(candle => {
+        candle.classList.remove("off");
+    });
+
+    canvas.classList.remove("enabled");
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    statusText.innerText =
+        "🕯️ 4 CANDLES ARE BURNING";
+
+    instruction.innerText =
+        "STEP 1 : TAP ALL 4 CANDLES TO EXTINGUISH THEM";
+
+    cutInstruction.innerText =
+        "FIRST EXTINGUISH ALL THE CANDLES";
+
+    nextBtn.disabled = true;
+
+    nextBtn.innerText = "NEXT LEVEL →";
+
+    document.querySelector(".cake").style.filter = "none";
+
+});
+
+
+/* FINAL SLIDE */
+
+nextBtn.addEventListener("click", () => {
+
+    if (!cutFinished) return;
+
+    goToSlide(3);
+
+});
+
+</script>
+
+</body>
+</html>
